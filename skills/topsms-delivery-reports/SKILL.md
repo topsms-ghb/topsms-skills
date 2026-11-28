@@ -1,6 +1,6 @@
 ---
 name: topsms-delivery-reports
-description: Track whether TopSMS messages were delivered - the status endpoint GET /api/sms/status/{id}, message statuses and errorCode values, push delivery reports by webhook (payload, X-TopSMS-Signature HMAC-SHA256 verification over the raw body, 3 attempts at 0 s / +30 s / +2 min, 5 s timeout) and test webhooks. Use when implementing a TopSMS webhook receiver, verifying webhook signatures, polling delivery status, or debugging why a message was not delivered.
+description: Track whether TopSMS messages were delivered - the status endpoint GET /api/sms/status/{id}, the message list GET /api/sms/messages, message statuses and errorCode values, push delivery reports by webhook (payload, X-TopSMS-Signature HMAC-SHA256 verification over the raw body, 3 attempts at 0 s / +30 s / +2 min, 5 s timeout) and test webhooks. Use when implementing a TopSMS webhook receiver, verifying webhook signatures, polling delivery status, or debugging why a message was not delivered.
 license: MIT
 metadata:
   author: TopSMS
@@ -65,6 +65,24 @@ curl -sS -H "Authorization: Bearer $TOPSMS_CLIENT_ID:$TOPSMS_SECRET" \
 ```
 
 `carrier` is the network as MCC.MNC (e.g. `230.1`) when known. `404` = not found or not yours. Test-key messages answer with `"test": true`. Poll with backoff (for example after 5 s, 30 s, 2 min, 10 min) and stop at a final status; for batches use `GET /api/sms/jobs/{jobId}` instead of one call per message.
+
+## Listing sent messages: `GET /api/sms/messages`
+
+Scope `read`. Returns the account's messages newest first, the same fields as the status endpoint plus `jobId`. Useful for reconciliation or when the send response `id` was not stored. A test key lists test-mode messages.
+
+Query parameters: `limit` (1-200, default 50), `cursor` (`next_cursor` of the previous page), `status` (`delivered`, `sent`, `failed`, `expired`, `queued`, `pending`, comma-separated), `to` (recipient), `from` (Sender ID), `since` / `until` (date `2026-11-01` or ISO 8601; `until` as a date includes the whole day), `job_id`.
+
+```bash
+curl -sS -H "Authorization: Bearer $TOPSMS_CLIENT_ID:$TOPSMS_SECRET" \
+  "https://www.topsms.cz/api/sms/messages?since=2026-11-01&status=failed,expired&limit=100"
+```
+
+```json
+{ "messages": [ { "id": "cmh3x9k2a0001qz8l5v7w2abc", "to": "+4915112345678", "status": "failed", "errorCode": "undelivered", "jobId": null, "...": "..." } ],
+  "has_more": true, "next_cursor": "cmh3x9k2a0001qz8l5v7w2abc", "currency": "EUR" }
+```
+
+Keep requesting with `cursor=next_cursor` until `has_more` is `false`. `400` with `code: "invalid_parameter"` for a bad filter.
 
 ## Webhooks
 

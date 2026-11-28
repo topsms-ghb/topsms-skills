@@ -35,6 +35,7 @@ Tools (each calls the same REST handler, so all REST rules apply):
 | `send_sms` | One SMS, optional `from`, `send_at`, `idempotencyKey` | `POST /api/sms/send` |
 | `send_bulk_sms` | Same text to up to 500 numbers (queued above 50) | `POST /api/sms/send-bulk` |
 | `get_message_status` | Status and `errorCode` by id or externalId | `GET /api/sms/status/{id}` |
+| `list_messages` | Sent messages with filters (period, status, recipient, sender, job) and pagination | `GET /api/sms/messages` |
 | `get_bulk_job` | Progress of a queued or scheduled send | `GET /api/sms/jobs/{id}` |
 | `cancel_scheduled` | Cancel and refund a scheduled or not-started batch | `DELETE /api/sms/jobs/{id}` |
 | `verify_send` | Send an OTP (5 per number per hour, 30 s apart) | `POST /api/verify/send` |
