@@ -1,6 +1,6 @@
 ---
 name: topsms-integrations
-description: Pick and set up the right TopSMS integration instead of custom code - the remote MCP server (OAuth 2.1, 9 tools) for Claude, ChatGPT, Claude Code and Cursor, the npm package topsms-mcp, the n8n community node n8n-nodes-topsms, the official Make app, WooCommerce, Shopware 6 and JTL-Shop 5 plugins, the PHP library, the HTTP GET API (/api/sms/get, URL authentication opt-in) for routers and monitoring (Zabbix, PRTG, Nagios), e-mail to SMS (number@sms.topsms.eu with a sender allowlist) and SMS appointment reminders from an iCal calendar. Use when someone wants SMS from a shop, workflow tool, AI assistant, device or calendar.
+description: Pick and set up the right TopSMS integration instead of custom code - the remote MCP server (OAuth 2.1, 11 tools) for Claude, ChatGPT, Claude Code and Cursor, the npm package topsms-mcp, the n8n community node n8n-nodes-topsms, the official Make app, WooCommerce, Shopware 6 and JTL-Shop 5 plugins, the PHP library, the HTTP GET API (/api/sms/get, URL authentication opt-in) for routers and monitoring (Zabbix, PRTG, Nagios), e-mail to SMS (number@sms.topsms.eu with a sender allowlist) and SMS appointment reminders from an iCal calendar. Use when someone wants SMS from a shop, workflow tool, AI assistant, device or calendar.
 license: MIT
 metadata:
   author: TopSMS
