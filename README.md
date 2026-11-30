@@ -72,7 +72,7 @@ No secrets are stored in this repository. Never commit API keys or webhook secre
 
 ## Documentation
 
-- REST API: [topsms.eu/docs](https://topsms.eu/docs) (EN), [topsms.eu/de/docs](https://topsms.eu/de/docs) (DE), [www.topsms.cz/api-integrace/rest-api](https://www.topsms.cz/api-integrace/rest-api) (CZ)
+- REST API: [SMS API documentation](https://topsms.eu/docs) (EN), [SMS-API Dokumentation](https://topsms.eu/de/docs) (DE), [SMS API](https://www.topsms.cz/api-integrace/rest-api) (CZ)
 - OpenAPI: [topsms.eu/openapi.yaml](https://topsms.eu/openapi.yaml)
 - For LLMs: [topsms.eu/llms.txt](https://topsms.eu/llms.txt), [topsms.eu/llms-full.txt](https://topsms.eu/llms-full.txt)
 - MCP server: [topsms.eu/mcp](https://topsms.eu/mcp), npm package [`topsms-mcp`](https://www.npmjs.com/package/topsms-mcp)
